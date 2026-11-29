@@ -1,0 +1,774 @@
+{
+  "metadata": {
+    "updatedAt": "2026-11-29",
+    "osmSnapshotAt": "2026-11-27T21:21:21Z",
+    "coverage": "Partial Scottish facility coverage: 15 emergency=mountain_rescue facilities plus the explicitly mapped Cairngorm team office at its officially confirmed base. Mapped facilities and official directory reference points are distinct; neither shows a rescue location or live team position.",
+    "osmLicence": "ODbL 1.0",
+    "osmLicenceUrl": "https://www.openstreetmap.org/copyright",
+    "directorySource": "https://www.scottishmountainrescue.org/teams/",
+    "osmQuery": "[out:json][timeout:8];nwr[\"emergency\"=\"mountain_rescue\"](54.5,-8.8,61.2,-0.4);out center tags;"
+  },
+  "points": [
+    {
+      "id": "mountain-osm-way-79409098",
+      "layer": "base",
+      "title": "Glenmore Lodge Mountain Rescue Team base",
+      "lat": 57.1649076,
+      "lon": -3.677388,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/79409098",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.glenmorelodge.org.uk/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-89572608",
+      "layer": "base",
+      "title": "Braemar Mountain Rescue",
+      "lat": 57.0031866,
+      "lon": -3.392013,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/89572608",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://bmrt.scot/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/braemar-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-166801650",
+      "layer": "base",
+      "title": "Skye Mountain Rescue",
+      "lat": 57.2893646,
+      "lon": -6.1765114,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/166801650",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://skyemrt.org/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://skyemrt.org/category/news/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/skye-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-185868052",
+      "layer": "base",
+      "title": "Glencoe Mountain Rescue",
+      "lat": 56.6815244,
+      "lon": -5.1064431,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/185868052",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.glencoemountainrescue.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/glencoe-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-251947964",
+      "layer": "base",
+      "title": "Kintail Mountain Rescue Team",
+      "lat": 57.234695,
+      "lon": -5.3806376,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/251947964",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://kintailmrt.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/kintail-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-258583500",
+      "layer": "base",
+      "title": "Skye Mountain Rescue",
+      "lat": 57.2126165,
+      "lon": -6.2887234,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/258583500",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://skyemrt.org/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://skyemrt.org/category/news/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/skye-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-300705660",
+      "layer": "base",
+      "title": "Oban Mountain Rescue",
+      "lat": 56.408899,
+      "lon": -5.4673784,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/300705660",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.obanmrt.co.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/oban-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-320850778",
+      "layer": "base",
+      "title": "Dundonnell Mountain Rescue Team",
+      "lat": 57.8399136,
+      "lon": -5.2139332,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/320850778",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.dmrt.org.uk/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://www.dmrt.org.uk/news.html"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/dundonnell-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-331995236",
+      "layer": "base",
+      "title": "Mountain Rescue Post",
+      "lat": 56.87273,
+      "lon": -3.184997,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/331995236",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-371942097",
+      "layer": "base",
+      "title": "Mountain rescue base",
+      "lat": 55.5913244,
+      "lon": -5.1550275,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/371942097",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-665257043",
+      "layer": "base",
+      "title": "Moffat Mountain Rescue Team",
+      "lat": 55.3314117,
+      "lon": -3.4350474,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/665257043",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.moffatmrt.org.uk/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://www.moffatmrt.org.uk/news/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/moffat-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-755467055",
+      "layer": "base",
+      "title": "Tweed Valley Mountain Rescue",
+      "lat": 55.5992218,
+      "lon": -2.725454,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/755467055",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://tweedvalleymrt.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/tweed-valley-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-832330583",
+      "layer": "base",
+      "title": "Mountain rescue base",
+      "lat": 56.1961726,
+      "lon": -4.7432783,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/832330583",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-989678450",
+      "layer": "base",
+      "title": "Ochils Mountain Rescue",
+      "lat": 56.1432032,
+      "lon": -3.7678659,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/989678450",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.ochilsmrt.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/ochils-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-osm-way-1089753694",
+      "layer": "base",
+      "title": "Torridon Mountain Rescue",
+      "lat": 57.544658,
+      "lon": -5.5091684,
+      "locationBasis": "Mapped rescue facility; building centre, not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/way/1089753694",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.torridonmrt.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/torridon-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-27T21:21:21Z"
+    },
+    {
+      "id": "mountain-team-0",
+      "layer": "team",
+      "title": "Aberdeen MR",
+      "lat": 57.1497116,
+      "lon": -2.2998261,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://amrt.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/aberdeen-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-1",
+      "layer": "team",
+      "title": "Arran MRT",
+      "lat": 55.5514428,
+      "lon": -5.3421175,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.arranmountainrescue.com/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/arran-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-2",
+      "layer": "team",
+      "title": "Arrochar MRT",
+      "lat": 56.200972,
+      "lon": -4.745479,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.arrocharmrt.org.uk/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://www.arrocharmrt.org.uk/call_outs.html"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/arrochar-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-3",
+      "layer": "team",
+      "title": "Assynt MRT",
+      "lat": 58.150668,
+      "lon": -4.9614197,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.assyntmountainrescue.co.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/assynt-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-4",
+      "layer": "team",
+      "title": "Border SAR Unit",
+      "lat": 55.6399533,
+      "lon": -2.400282,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.bordersar.org.uk/viewItem.php"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/border-sar-unit/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-7",
+      "layer": "team",
+      "title": "Galloway MRT",
+      "lat": 54.9564268,
+      "lon": -4.4867885,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://gallowaymrt.org.uk/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://gallowaymrt.org.uk/callouts/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/galloway-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-8",
+      "layer": "team",
+      "title": "Glenelg MRT",
+      "lat": 57.210429,
+      "lon": -5.628453,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://glenelgmountainrescue.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/glenelg-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-10",
+      "layer": "team",
+      "title": "Hebrides MRT",
+      "lat": 58.1768614,
+      "lon": -6.3956885,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.hebmrt.org/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/hebrides-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-11",
+      "layer": "team",
+      "title": "Killin MRT",
+      "lat": 56.469346,
+      "lon": -4.319211,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.killinmountainrescue.scot/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/killin-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-13",
+      "layer": "team",
+      "title": "Lochaber MRT",
+      "lat": 56.844344,
+      "lon": -5.0962502,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://lochabermrt.co.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/lochaber-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-14",
+      "layer": "team",
+      "title": "Lomond MRT",
+      "lat": 56.0679064,
+      "lon": -4.4516945,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.lomondmrt.org.uk/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/lomond-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-18",
+      "layer": "team",
+      "title": "Police Scotland (Grampian) MRT",
+      "lat": 57.0520585,
+      "lon": -3.0463814,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-19",
+      "layer": "team",
+      "title": "Police Scotland (Strathclyde) MRT",
+      "lat": 55.8470038,
+      "lon": -4.2478224,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-20",
+      "layer": "team",
+      "title": "Police Scotland (Tayside) MRT",
+      "lat": 56.4643716,
+      "lon": -2.9727725,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-21",
+      "layer": "team",
+      "title": "RAF Lossiemouth MRT",
+      "lat": 57.6370984,
+      "lon": -3.3058896,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-22",
+      "layer": "team",
+      "title": "SARAA – Scotland",
+      "lat": 56.8972289,
+      "lon": -3.8792569,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://saraa-scotland.org.uk/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-23",
+      "layer": "team",
+      "title": "SARDA (Scotland)",
+      "lat": 57.0694006,
+      "lon": -4.4886483,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.sarda-scotland.org/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-25",
+      "layer": "team",
+      "title": "SARDA (Southern Scotland)",
+      "lat": 55.7211548,
+      "lon": -3.7254483,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.sardasouthernscotland.org.uk"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-26",
+      "layer": "team",
+      "title": "Scottish Cave Rescue",
+      "lat": 56.8498673,
+      "lon": -4.3061414,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://www.scro.org.uk/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-team-27",
+      "layer": "team",
+      "title": "Tayside MRT",
+      "lat": 56.5868364,
+      "lon": -3.3283434,
+      "locationBasis": "Official team-directory reference point; physical base not independently verified",
+      "sourceName": "Scottish Mountain Rescue team directory",
+      "sourceUrl": "https://www.scottishmountainrescue.org/teams/",
+      "attribution": "Team-directory facts: Scottish Mountain Rescue",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://taysidemrt.org/"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://taysidemrt.org/news/"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/tayside-mrt/"
+        }
+      ],
+      "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-osm-node-8242445962",
+      "layer": "base",
+      "title": "Cairngorm Mountain Rescue Team",
+      "lat": 57.1754496,
+      "lon": -3.8159788,
+      "locationBasis": "Mapped team office at St Columba’s Rescue Base; not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/node/8242445962",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "snapshotAt": "2026-11-29T00:00:00Z",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://cmrt.org.uk/"
+        },
+        {
+          "label": "Official base address",
+          "url": "https://cmrt.org.uk/contact"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://cmrt.org.uk/blog"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/cairngorm-mrt/"
+        }
+      ]
+    }
+  ]
+}
