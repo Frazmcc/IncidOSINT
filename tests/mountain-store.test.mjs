@@ -26,7 +26,7 @@ test("mountain API shares durable leases, isolates credentials and enforces boun
     await Promise.all(Array.from({length:20},()=>mf.dispatchFetch("https://site.test/api/mountains?url=https://unexpected.test/").then(response=>response.json())));
     assert.equal(requests,13);
     let snapshot=await(await mf.dispatchFetch("https://site.test/api/mountains")).json();
-    assert.equal(snapshot.points.filter(point=>point.layer==="base").length,15);
+    assert.equal(snapshot.points.filter(point=>point.layer==="base").length,16);
     assert.equal(snapshot.points.filter(point=>point.layer==="team").length,20);
     assert.equal(snapshot.points.filter(point=>point.layer==="conditions").length,6);
     assert.equal(snapshot.points.filter(point=>point.layer==="weather").length,6);
@@ -53,7 +53,7 @@ test("mountain API keeps static reference points and source links when no databa
   const mf=new Miniflare({modules:true,script:compiled.outputFiles[0].text,compatibilityDate:"2026-05-22",outboundService:()=>{throw Error("No upstream request is expected without shared storage");}});
   try{
     const response=await mf.dispatchFetch("https://site.test/api/mountains"),snapshot=await response.json();
-    assert.equal(response.status,200);assert.equal(snapshot.points.length,41);
+    assert.equal(response.status,200);assert.equal(snapshot.points.length,42);
     assert.ok(snapshot.sources.filter(source=>source.id.startsWith("metoffice-")).every(source=>source.status==="unavailable"));
     assert.ok(snapshot.points.filter(point=>point.layer==="conditions").every(point=>point.links.length>=3));
   }finally{await mf.dispose();}

@@ -64,7 +64,7 @@ test("provider retry deadlines stay bounded without discarding valid Retry-After
 
 test("facility data preserves mapped bases and directory reference locations separately",async()=>{
   const directory=JSON.parse(await readFile(new URL("../data/mountain-rescue.json",import.meta.url),"utf8"));
-  assert.equal(directory.points.filter(point=>point.layer==="base").length,15);
+  assert.equal(directory.points.filter(point=>point.layer==="base").length,16);
   assert.equal(directory.points.filter(point=>point.layer==="base"&&/Skye/.test(point.title)).length,2);
   assert.equal(new Set(directory.points.map(point=>point.id)).size,directory.points.length);
   for(const point of directory.points){assert.equal(mountainPointVisible(point,now),true);assert.ok(mountainLink(point.sourceUrl));assert.ok(point.locationBasis);if(point.layer==="team")assert.match(point.locationBasis,/not independently verified/);}

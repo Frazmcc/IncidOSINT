@@ -2,7 +2,7 @@
   "metadata": {
     "updatedAt": "2026-11-29",
     "osmSnapshotAt": "2026-11-27T21:21:21Z",
-    "coverage": "Partial Scottish facility coverage. Mapped buildings and official directory reference points are distinct; neither shows a rescue location or live team position.",
+    "coverage": "Partial Scottish facility coverage: 15 emergency=mountain_rescue facilities plus the explicitly mapped Cairngorm team office at its officially confirmed base. Mapped facilities and official directory reference points are distinct; neither shows a rescue location or live team position.",
     "osmLicence": "ODbL 1.0",
     "osmLicenceUrl": "https://www.openstreetmap.org/copyright",
     "directorySource": "https://www.scottishmountainrescue.org/teams/",
@@ -738,6 +738,37 @@
         }
       ],
       "snapshotAt": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mountain-osm-node-8242445962",
+      "layer": "base",
+      "title": "Cairngorm Mountain Rescue Team",
+      "lat": 57.1754496,
+      "lon": -3.8159788,
+      "locationBasis": "Mapped team office at St Columba’s Rescue Base; not an incident location or entrance",
+      "sourceName": "OpenStreetMap contributors",
+      "sourceUrl": "https://www.openstreetmap.org/node/8242445962",
+      "attribution": "© OpenStreetMap contributors · ODbL 1.0",
+      "licenceUrl": "https://www.openstreetmap.org/copyright",
+      "snapshotAt": "2026-11-29T00:00:00Z",
+      "links": [
+        {
+          "label": "Official team website",
+          "url": "https://cmrt.org.uk/"
+        },
+        {
+          "label": "Official base address",
+          "url": "https://cmrt.org.uk/contact"
+        },
+        {
+          "label": "Official published reports",
+          "url": "https://cmrt.org.uk/blog"
+        },
+        {
+          "label": "Public callout round-up (secondary)",
+          "url": "https://mrt.news/team/cairngorm-mrt/"
+        }
+      ]
     }
   ]
 }
