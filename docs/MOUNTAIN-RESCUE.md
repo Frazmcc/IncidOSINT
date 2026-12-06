@@ -2,6 +2,10 @@
 
 The main map includes a compact **Mountain rescue** control. Layers and the main visibility switch are browser preferences; the existing sidebar remains hidden by default. Selecting a marker opens source-linked details in the existing map selection area and closes any other selected record.
 
+The **Scotland** shortcut uses the same geographic extent as point validation, including Orkney, Shetland and the western islands. The earlier shortcut stopped at 58.9°N and excluded the Northern Isles. Facility pins remain optional and appear from zoom level 9; enabling **Coastguard bases** and **Lifeboat stations** shows the existing Sumburgh, Aith and Lerwick references. These fixed locations do not establish a live aircraft or boat position.
+
+Shetland coverage check, 6 December 2026: the RNLI fleet service confirms Charles Lidbury (`232003052`, Aith) and Michael and Jane Vernon (`232002490`, Lerwick); both are in the collector subscriptions. The live site had no stored position for either vessel. Both aircraft providers returned an empty 80-NM area query around 60.3°N, 1.3°W during this check; this is an observation about source reception at that time, not evidence that no aircraft were operating. The SEPA feed supplied a recent Weisdale Mill observation; gauges require their layer to be enabled. The mountain directory and six SAIS regions do not supply a Shetland mountain-rescue marker. Regression tests exercise Shetland navigation, AIS subscription/decoding and aircraft acceptance with synthetic position fixtures.
+
 ## Locations and sources
 
 - **16 mapped rescue facilities** use OpenStreetMap data: 15 `emergency=mountain_rescue` facilities from the 27 November 2026 snapshot, plus the explicitly mapped Cairngorm team-office node at St Columba’s Rescue Base, checked against the team’s official address on 29 November. Coordinates for buildings are map-feature centres, not precise entrances. Two distinct Skye facilities are retained. Unnamed facilities retain generic names. ODbL attribution and a licence link appear on the map, in each facility card, and in `data/mountain-rescue.json`.
