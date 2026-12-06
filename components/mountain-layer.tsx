@@ -4,7 +4,7 @@ import {useEffect,useMemo,useRef,useState,type RefObject} from "react";
 import type * as Leaflet from "leaflet";
 import {ChevronDown,Clock3,ExternalLink,LocateFixed,MountainSnow,RefreshCw,X} from "lucide-react";
 import directory from "../data/mountain-rescue.json";
-import {mountainPointVisible} from "../lib/mountain-display.mjs";
+import {mountainPointVisible,SCOTLAND_BOUNDS} from "../lib/mountain-display.mjs";
 import type {MountainLayerId,MountainPoint,MountainSnapshot} from "../lib/mountain-types";
 import {useStoredFlag} from "../hooks/use-stored-flag";
 
@@ -121,7 +121,7 @@ export function MountainLayer({mapRef,ready,showLabels,paused,now,selected,onSel
       {open&&<section id="mountain-map-panel" className="mountain-map-panel" aria-label="Mountain rescue map layers">
         <div className="mountain-panel-heading"><div><span className="eyebrow">SCOTLAND</span><h2>Rescue & mountain context</h2></div><button className="icon-button" aria-label="Close mountain layers" onClick={()=>setOpen(false)}><X size={18}/></button></div>
         <p>Rescue locations, regional conditions and observations. Public reports open from team markers.</p>
-        <div className="mountain-panel-actions"><label><input type="checkbox" checked={enabled} onChange={event=>setEnabled(event.target.checked)}/>Show mountain layers</label><button onClick={()=>{setEnabled(true);mapRef.current?.fitBounds([[54.6,-7.8],[58.9,-1.4]],{padding:[40,40]});}}><LocateFixed size={14}/>Scotland</button></div>
+        <div className="mountain-panel-actions"><label><input type="checkbox" checked={enabled} onChange={event=>setEnabled(event.target.checked)}/>Show mountain layers</label><button title="Show all Scotland, including Orkney and Shetland" onClick={()=>{setEnabled(true);mapRef.current?.fitBounds(SCOTLAND_BOUNDS,{padding:[40,40]});}}><LocateFixed size={14}/>Scotland</button></div>
         <div className="mountain-layer-toggles">{kinds.map(kind=><label key={kind}><span className={`mountain-layer-key mountain-marker-${kind}`}><svg viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{__html:paths[kind]}}/></span><span>{labels[kind]}</span><b>{counts[kind]||0}</b><input type="checkbox" checked={flags[kind]} disabled={!enabled} onChange={event=>toggles[kind](event.target.checked)}/></label>)}</div>
         <p className="mountain-panel-note">Gauges appear from zoom level 9. Region markers are reference points; they do not show exact hazard boundaries. These layers do not indicate a live rescue.</p>
         {error&&<p className="incident-warning" role="status">{error}</p>}
