@@ -12,8 +12,9 @@ their existing services. No new aircraft API key is required for adsb.fi.
 | One durable permit | At most 14 requests in 30 seconds |
 | Shared rolling-day permits | At most 2,880 |
 | Maximum reserved adsb.fi requests | 40,320 per rolling day |
-| Browser fast-feed checks | Every second, only while visible and unpaused |
-| Shared fast-feed cache | Two seconds; no D1 reads |
+| Browser live updates | One waiting request, only while visible and unpaused |
+| Live update timeout | 15 seconds; renew after receipt; shared within each Worker isolate |
+| Legacy snapshot cache | Two seconds; live updates use `Cache-Control: no-store` |
 | Aircraft archive batches | At most once per permit, around 30 seconds |
 | Aircraft history writes | Existing 8,000 shared updates per rolling day |
 | Anonymous adsb.lol cap | 495 of the documented 500 per UTC day |
@@ -32,6 +33,24 @@ thin older real samples while retaining the departure and latest positions,
 rather than discarding the take-off after 1,000 high-resolution reports.
 There is no extrapolation beyond a received fix. Polling every 2.1 seconds
 does not guarantee the receiver network supplies a newer fix every time.
+
+## Delivery latency
+
+The map uses `/api/live/aircraft?after=<last fetched timestamp>` to wait for the
+next collector snapshot. The authenticated Render connection resolves when a
+new report arrives, before the 30-second archive batch completes. Concurrent
+viewers in a Worker isolate share one pending update; the Render process caps
+waiting connections at 128 and each wait ends within 15 seconds. Browser
+requests are cancelled when the tab is hidden, paused or unmounted. Older
+collectors remain compatible through the existing snapshot polling fallback.
+
+Live responses bypass the two-second snapshot cache. Markers interpolate for
+at most 400 ms, replacing the previous maximum 30-second catch-up animation.
+Position, take-off, landing and route history still use received observations;
+animation never predicts an aircraft's movement. Provider polling and daily
+allowances are unchanged. HTTP 429 cooldowns survive collector restarts and
+are shown explicitly. This reduces application delay; it cannot remove source
+publication delays, missing reception, provider cooldowns or Free-host startup.
 
 ## Demand and free hosting
 

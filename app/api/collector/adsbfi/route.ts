@@ -20,8 +20,9 @@ export async function POST(request:Request){
   await db.prepare(REPAIR_RETRY_AFTER_SQL).bind(...retryRepairArgs(FAST_BUDGET_ID,now)).first();
   const acquired=await db.prepare(RESERVE_POLL_SQL).bind(now+FAST_LEASE_MS,now-DAY_MS,now,FAST_BUDGET_ID,FAST_DAILY_LEASES).first();
   if(!acquired){
-   const row=await db.prepare("SELECT next_poll_at,blocked_until,window_start,requests FROM feed_state WHERE id=?").bind(FAST_BUDGET_ID).first<FeedBudgetRow>();
-   return json({acquired:false,nextPollAt:Math.max(row?.next_poll_at||0,row?.blocked_until||0,row&&row.requests>=FAST_DAILY_LEASES?row.window_start+DAY_MS:0)});
+   const row=await db.prepare("SELECT next_poll_at,blocked_until,window_start,requests,last_error FROM feed_state WHERE id=?").bind(FAST_BUDGET_ID).first<FeedBudgetRow>();
+   const cooling=Boolean(row&&row.blocked_until>now);
+   return json({acquired:false,nextPollAt:Math.max(row?.next_poll_at||0,row?.blocked_until||0,row&&row.requests>=FAST_DAILY_LEASES?row.window_start+DAY_MS:0),status:cooling?"paused":"waiting",message:cooling?row?.last_error||"The aircraft provider cooldown is still active.":""});
   }
   const lease={pollId:crypto.randomUUID(),issuedAt:now,expiresAt:now+FAST_LEASE_MS,maximumRequests:FAST_BATCH_REQUESTS,intervalMs:FAST_POLL_MS};
   await db.prepare("UPDATE feed_state SET snapshot=?,fetched_at=? WHERE id=?").bind(JSON.stringify(lease),now,FAST_BUDGET_ID).run();

@@ -8,6 +8,7 @@ const b={...a,lat:55.82,lon:-4.1,heading:10,observedAt:now};
 
 test("aircraft interpolate at sub-second resolution between received fixes, turn the short way and stop exactly at the latest fix",()=>{
   const motion=createAircraftMotion(a,b,a,now);
+  assert.ok(motion.durationMs<=500,"a received fix must not spend seconds catching up on screen");
   assert.equal(motion.durationMs,AIRCRAFT_ANIMATION_MAX_MS);
   const start=sampleAircraftMotion(motion,now),half=sampleAircraftMotion(motion,now+motion.durationMs/2);
   assert.equal(start.lat,a.lat);assert.equal(start.lon,a.lon);

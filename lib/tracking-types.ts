@@ -21,7 +21,7 @@ export type Feed = {
   collectionMode?: string; keyConfigured?: boolean;
   freshCount?: number; lastKnownCount?: number; unpositioned?: AircraftSignal[];
 };
-export type FastAircraftFeed = Partial<Feed> & { enabled: boolean };
+export type FastAircraftFeed = Partial<Feed> & { enabled: boolean; waitSupported?: boolean };
 export type LiveSnapshot = { servedAt: number; aircraft: Feed; vessels: Feed; error?: string };
 
 export type Facility = {
