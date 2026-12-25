@@ -78,7 +78,7 @@ test("real D1 permits are shared across collectors and survive failed reports, r
   const report={action:"report",pollId:lease.pollId,requestCount:14,statusCode:200,payload:{now:Date.now(),ac:[ac]}};
   assert.equal((await (await call(report)).json()).accepted,true);assert.equal((await call(report)).status,409);
   await db.prepare("UPDATE feed_state SET next_poll_at=0 WHERE id='aircraft-adsbfi-fast-budget'").run();const next=await (await call({action:"lease"})).json();
-  await call({action:"report",pollId:next.pollId,requestCount:1,statusCode:429,retryAfter:"7200"});assert.equal((await (await call({action:"lease"})).json()).acquired,false);
+  await call({action:"report",pollId:next.pollId,requestCount:1,statusCode:429,retryAfter:"7200"});const cooldown=await (await call({action:"lease"})).json();assert.equal(cooldown.acquired,false);assert.equal(cooldown.status,"paused");assert.match(cooldown.message,/429/);
   const state=await db.prepare("SELECT requests,blocked_until FROM feed_state WHERE id='aircraft-adsbfi-fast-budget'").first();assert.equal(state.requests,2);assert.ok(state.blocked_until>Date.now()+7190000);
   await db.prepare("UPDATE feed_state SET requests=2880,blocked_until=0,next_poll_at=0 WHERE id='aircraft-adsbfi-fast-budget'").run();assert.equal((await (await call({action:"lease"})).json()).acquired,false);
  }finally{await mf.dispose();}

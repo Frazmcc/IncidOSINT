@@ -10,7 +10,7 @@ type TrackEntry={record:Track;position:{lat:number;lon:number;heading:number};mo
 const latLng=(p:{lat:number;lon:number}):Leaflet.LatLngTuple=>[p.lat,p.lon];
 import {Anchor,ChevronDown,Clock3,Globe2,Info,Layers3,LocateFixed,MapPin,PanelLeftClose,PanelLeftOpen,Pause,Plane,Play,Radio,RefreshCw,Ship,SlidersHorizontal,X} from "lucide-react";
 import {blendAircraftLive} from "../lib/aircraft-live-view.mjs";
-import {FAST_CLIENT_TIMEOUT_MS} from "../lib/aircraft-fast-policy.mjs";
+import {watchAircraftUpdates} from "../lib/aircraft-updates-client.mjs";
 import {createAircraftMotion,sampleAircraftMotion} from "../lib/aircraft-motion.mjs";
 import {ASSET_TYPES,assetType,assetSvg} from "../lib/asset-types.mjs";
 import {AssetSymbol} from "../components/asset-symbol";
@@ -33,7 +33,7 @@ const age=(time:number|null|undefined,now=Date.now())=>{if(!time)return "Awaitin
 const safeLink=(v:string)=>{try{const u=new URL(String(v||"").split(/\s*\|\s*/)[0]);return u.protocol==="https:"?u.href:undefined;}catch{return undefined;}};
 
 export default function MapPage(){
- const fastAircraft=useRef<FastAircraftFeed|null>(null),fastFetching=useRef(false);
+ const fastAircraft=useRef<FastAircraftFeed|null>(null);
  const incidentMarkers=useRef<Leaflet.LayerGroup|null>(null),trackEntries=useRef(new Map<string,TrackEntry>()),motionFrame=useRef<number|null>(null);
  const node=useRef<HTMLDivElement>(null),map=useRef<Leaflet.Map|null>(null),sites=useRef<Leaflet.LayerGroup|null>(null),tracks=useRef<Leaflet.LayerGroup|null>(null),base=useRef<Leaflet.LayerGroup|null>(null),flightLines=useRef<Leaflet.LayerGroup|null>(null),vesselLines=useRef<Leaflet.LayerGroup|null>(null),fittedVesselTrack=useRef(""),fittedTrack=useRef(""),fetching=useRef(false),lastFetch=useRef(0);
  const [ready,setReady]=useState(false),[points,setPoints]=useState<Facility[]>([]),[meta,setMeta]=useState<{coverage_notes?:string[]}|null>(null),[directory,setDirectory]=useState<DirectoryEntry[]>([]);
@@ -65,15 +65,11 @@ export default function MapPage(){
  async function refresh(){if(fetching.current||Date.now()-lastFetch.current<10_000)return;fetching.current=true;lastFetch.current=Date.now();setLoading(true);try{const r=await fetch("/api/live");const d:LiveSnapshot=await r.json();if(!r.ok||d.error)throw Error(d.error||"Tracking is temporarily unavailable.");setData({...d,aircraft:blendAircraftLive(d.aircraft,fastAircraft.current)});setError("");}catch(e){setError(e instanceof Error?e.message:"Tracking is temporarily unavailable.");}finally{fetching.current=false;setLoading(false);}}
  useEffect(()=>{if(paused)return;const run=()=>{if(document.visibilityState!=="hidden")void refresh();};run();const timer=setInterval(run,10_000);document.addEventListener("visibilitychange",run);return()=>{clearInterval(timer);document.removeEventListener("visibilitychange",run);};},[paused]);
  useEffect(()=>{
-  if(paused)return;let active=true,nextCheckAt=0;
-  const run=async()=>{if(!active||Date.now()<nextCheckAt||fastFetching.current||document.visibilityState==="hidden")return;
-   fastFetching.current=true;try{const response=await fetch("/api/live/aircraft",{cache:"no-store",signal:AbortSignal.timeout(FAST_CLIENT_TIMEOUT_MS)});if(!response.ok)return;
-    const incoming:FastAircraftFeed=await response.json();if(incoming.enabled===false){nextCheckAt=Date.now()+60_000;return;}if(!active)return;
+  if(paused)return;
+  return watchAircraftUpdates({current:()=>fastAircraft.current,onFeed:(incoming:FastAircraftFeed)=>{
     const prior=fastAircraft.current;fastAircraft.current=incoming.fetchedAt?incoming:{...incoming,records:prior?.records||[],unpositioned:prior?.unpositioned||[],fetchedAt:prior?.fetchedAt||null};
     setData(previous=>({...previous,aircraft:blendAircraftLive(previous.aircraft,fastAircraft.current)}));
-   }catch{}finally{fastFetching.current=false;}};
-  void run();const timer=setInterval(()=>void run(),1000);document.addEventListener("visibilitychange",run);
-  return()=>{active=false;clearInterval(timer);document.removeEventListener("visibilitychange",run);};
+  }});
  },[paused]);
  useEffect(()=>{let stopped=false;const entries=trackEntries.current;async function init(){if(!window.L)await new Promise<void>((resolve,reject)=>{const s=document.createElement("script");s.src="/vendor/leaflet/leaflet.js";s.onload=()=>resolve();s.onerror=()=>reject(Error());document.head.appendChild(s);});if(stopped||!node.current)return;const L=window.L;map.current=L.map(node.current,{zoomControl:false,minZoom:4,maxZoom:20,preferCanvas:true});map.current!.fitBounds(BOUNDS,{padding:[25,25]});L.control.zoom({position:"bottomright"}).addTo(map.current!);L.control.scale({position:"bottomleft",imperial:true,metric:true}).addTo(map.current!);sites.current=L.layerGroup().addTo(map.current!);tracks.current=L.layerGroup().addTo(map.current!);flightLines.current=L.layerGroup().addTo(map.current!);vesselLines.current=L.layerGroup().addTo(map.current!);incidentMarkers.current=L.layerGroup().addTo(map.current!);setReady(true);}init().catch(()=>setNotice("The interactive map could not start. Your vessel directory remains available."));return()=>{stopped=true;if(motionFrame.current!==null){cancelAnimationFrame(motionFrame.current);motionFrame.current=null;}entries.clear();if(map.current){map.current!.remove();map.current=null;}};},[]);
  useEffect(()=>{if(!ready||!node.current)return;const resize=new ResizeObserver(()=>map.current?.invalidateSize({animate:false,debounceMoveend:true}));resize.observe(node.current);return()=>resize.disconnect();},[ready]);
